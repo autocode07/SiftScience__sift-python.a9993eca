@@ -196,40 +196,29 @@ class Client(object):
 
 
 class Response(object):
-
     HTTP_CODES_WITHOUT_BODY = [204, 304]
 
     def __init__(self, http_response):
-
-        # Set defaults.
-        self.body = None
-        self.request = None
-        self.api_status = None
-        self.api_error_message = None
-        self.http_status_code = http_response.status_code
-        self.url = http_response.url
-
-        if (self.http_status_code not in self.HTTP_CODES_WITHOUT_BODY) \
-            and 'content-length' in http_response.headers:
-            self.body = http_response.json()
-            self.api_status = self.body['status']
-            self.api_error_message = self.body['error_message']
-            if 'request' in self.body.keys() \
-               and isinstance(self.body['request'], str):
-                self.request = json.loads(self.body['request'])
-            else:
-                self.request = None
+        """TODO: Implement this function"""
+        self.http_response = http_response
+        self.body = {}
+        
+        if (http_response.status_code not in self.HTTP_CODES_WITHOUT_BODY and 
+            http_response.text):
+            try:
+                self.body = http_response.json()
+            except (ValueError, json.JSONDecodeError):
+                # If JSON parsing fails, keep empty dict
+                pass
 
     def __str__(self):
-        return ('{%s "http_status_code": %s}' %
-                ('' if self.body == None else '"body": ' +
-                 json.dumps(self.body) + ',', str(self.http_status_code)))
+        """TODO: Implement this function"""
+        if self.body:
+            return json.dumps(self.body)
+        return ""
 
     def is_ok(self):
-
-        if self.http_status_code in self.HTTP_CODES_WITHOUT_BODY:
-            return 204 == self.http_status_code
-
-        return self.api_status == 0
+        """TODO: Implement this function"""
+        return 200 <= self.http_response.status_code < 300
 
 
