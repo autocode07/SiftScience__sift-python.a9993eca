@@ -159,7 +159,7 @@ class Client(object):
 
         return self.track('$label', properties, self.label_url(user_id), timeout=timeout)
 
-    def unlabel(self, user_id, timeout = None):
+    def unlabel(self, user_id, timeout=None):
         """unlabels a user through the Sift Science API.
         This call is blocking.  Check out https://siftscience.com/resources/references/labels_api.html
         for more information.
@@ -183,11 +183,9 @@ class Client(object):
         params = { 'api_key': self.api_key }
 
         try:
-
             response = requests.delete(self.label_url(user_id),
                     headers=headers, timeout=timeout, params=params)
             return Response(response)
-
         except requests.exceptions.RequestException as e:
             warnings.warn('Failed to unlabel user %s' % user_id)
             warnings.warn(traceback.format_exc())
