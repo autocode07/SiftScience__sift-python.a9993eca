@@ -226,10 +226,7 @@ class Response(object):
                  json.dumps(self.body) + ',', str(self.http_status_code)))
 
     def is_ok(self):
-
-        if self.http_status_code in self.HTTP_CODES_WITHOUT_BODY:
-            return 204 == self.http_status_code
-
-        return self.api_status == 0
+        """TODO: Implement this function"""
+        return (200 <= self.http_status_code < 300) and (self.api_status == 0)
 
 
