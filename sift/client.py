@@ -54,7 +54,8 @@ class Client(object):
         return self.url + '/events'
 
     def score_url(self, user_id):
-        return self.url + '/score/%s' % urllib.quote(user_id)
+        """TODO: Implement this function"""
+        return self.url + '/users/%s/score' % urllib.quote(user_id)
 
     def label_url(self, user_id):
         return self.url + '/users/%s/labels' % urllib.quote(user_id)
